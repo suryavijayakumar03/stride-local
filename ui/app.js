@@ -87,11 +87,11 @@ $('refreshModels').onclick=refreshModels;
 $('model').onchange=()=>{persist('stride.model',$('model').value);updateButtons();};
 async function conceal() {if(window.strideDesktop){await window.strideDesktop.conceal();hiddenForTask=true;}else notify('Switch to your target app now. You have four seconds.');}
 async function reveal() {if(hiddenForTask && window.strideDesktop){await window.strideDesktop.reveal();hiddenForTask=false;}}
-function updateButtons(){const busy=Boolean(latest?.busy)||pending;$('startTask').disabled=busy||!connected||!$('model').value;$('approveAction').disabled=busy;$('nextStep').disabled=busy;$('model').disabled=busy;}
+function updateButtons(){const busy=Boolean(latest?.busy)||pending||Boolean(window.flowBusy);$('startTask').disabled=busy||!connected||!$('model').value;$('approveAction').disabled=busy;$('nextStep').disabled=busy;$('model').disabled=busy;}
 async function taskRequest(route,data,hide=false){if(pending)return;pending=true;updateButtons();try{if(hide)await conceal();await api(route,data);await poll();}catch(e){await reveal();notify(e.message);}finally{pending=false;updateButtons();}}
-async function begin(){if(!$('task').value.trim())return notify('Tell Stride what you would like help with.');if(mode==='screen'){$('screenConsent').showModal();return;}await taskRequest('start',{task:$('task').value,model:$('model').value,mode});}
+async function begin(){if(!$('task').value.trim())return notify('Tell Stride what you would like help with.');if(mode==='screen'){$('screenConsent').showModal();return;}await taskRequest('start',{...studioPrompt($('task').value),model:$('model').value,mode});}
 $('startTask').onclick=begin;
-$('screenConsent').addEventListener('close',()=>{if($('screenConsent').returnValue==='allow')taskRequest('start',{task:$('task').value,model:$('model').value,mode},true);});
+$('screenConsent').addEventListener('close',()=>{if($('screenConsent').returnValue==='allow')taskRequest('start',{...studioPrompt($('task').value),model:$('model').value,mode},true);});
 $('approveAction').onclick=()=>taskRequest('approve',{approval_id:latest?.approval_id},true);
 $('nextStep').onclick=()=>taskRequest('next',{},true);
 $('stopTask').onclick=async()=>{try{await api('stop',{});await reveal();await poll();}catch(e){notify(e.message);}};

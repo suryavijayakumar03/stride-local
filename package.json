@@ -1,6 +1,6 @@
 {
   "name": "stride-local",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A local, review-first desktop assistant powered by Ollama",
   "private": true,
   "license": "MIT",
@@ -51,6 +51,7 @@
       ],
       "category": "public.app-category.productivity",
       "extendInfo": {
+        "NSMicrophoneUsageDescription": "Record a short voice prompt when requested.",
         "NSScreenCaptureUsageDescription": "Stride captures your screen only for screen tasks you start."
       }
     },

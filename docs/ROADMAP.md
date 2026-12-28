@@ -1,3 +1,5 @@
+> This page describes v0.1. See [the 0.2 guide](STUDIO.md) for new features, storage and limits.
+
 # Roadmap
 
 ## v0.1: delivered foundation

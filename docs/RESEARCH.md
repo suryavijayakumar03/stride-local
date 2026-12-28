@@ -1,3 +1,5 @@
+> This page describes v0.1. See [the 0.2 guide](STUDIO.md) for new features, storage and limits.
+
 # Customer problems and product direction
 
 Research date: 28 December 2026. This is a rapid desk-research brief, not a representative global survey. Sources include public user reports and official product documentation. Reports may concern older versions or already-fixed bugs. Their value is evidence of a problem pattern, not proof that a competitor is currently broken. No paid interviews, sales experiments, or country-level demand measurements were conducted.

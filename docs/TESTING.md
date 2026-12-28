@@ -1,3 +1,5 @@
+> This page describes v0.1. See [the 0.2 guide](STUDIO.md) for new features, storage and limits.
+
 # Validation record
 
 Date: 28 December 2026. Tests ran on the available Apple Silicon Mac, macOS 27.2.1, Python 3.12.16, Electron 45.8.2. These results apply to this development machine and controlled tasks, not every laptop or application.

@@ -68,7 +68,7 @@ def make_server(port=0, engine=None, token=None):
                     self.send(200, {"connected": True, "models": models, "platform": sys.platform})
                 except UserError as exc:
                     self.send(200, {"connected": False, "models": [], "error": str(exc), "platform": sys.platform})
-            elif path in ("/", "/index.html", "/app.js", "/style.css", "/logo.svg", "/practice.html", "/practice.js"):
+            elif path in ("/", "/index.html", "/app.js", "/studio.js", "/style.css", "/logo.svg", "/practice.html", "/practice.js"):
                 file = UI / ("index.html" if path == "/" else path[1:])
                 content = file.read_bytes()
                 if file.name == "index.html":
@@ -82,7 +82,7 @@ def make_server(port=0, engine=None, token=None):
                 return
             try:
                 size = int(self.headers.get("Content-Length", "0"))
-                if not 0 < size <= 16384:
+                if not 0 < size <= 90000:
                     raise UserError("Invalid request size.")
                 if self.headers.get("Content-Type", "").split(";")[0] != "application/json":
                     raise UserError("Expected JSON.")
@@ -91,7 +91,7 @@ def make_server(port=0, engine=None, token=None):
                     raise UserError("Expected a JSON object.")
                 route = urlsplit(self.path).path
                 if route == "/api/start":
-                    engine.start(data.get("task"), data.get("model"), data.get("mode"))
+                    engine.start(data.get("task"), data.get("model"), data.get("mode"), data.get("mask"))
                 elif route == "/api/approve":
                     engine.approve(data.get("approval_id"))
                 elif route == "/api/next":

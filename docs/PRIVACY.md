@@ -1,3 +1,5 @@
+> This page describes v0.1. See [the 0.2 guide](STUDIO.md) for new features, storage and limits.
+
 # Privacy behavior of this prototype
 
 This is a technical description, not a ready-made legal privacy policy for your business.

@@ -32,6 +32,7 @@ class Engine:
         self.client = client or OllamaClient()
         self.desktop = desktop or Desktop()
         self.delay = delay
+        self.mask = None
         self.lock = threading.RLock()
         self.cancel = threading.Event()
         self.busy = False
@@ -76,9 +77,12 @@ class Engine:
                     self.busy = False
         threading.Thread(target=run, daemon=True).start()
 
-    def start(self, task, model, mode):
-        if not isinstance(task, str) or not 1 <= len(task.strip()) <= 4000:
-            raise UserError("Please enter a task between 1 and 4,000 characters.")
+    def start(self, task, model, mode, mask=None):
+        if mask is not None and (not isinstance(mask,list) or len(mask)!=4 or
+            any(type(n)!=int or not 0<=n<=100 for n in mask) or mask[0]>=mask[2] or mask[1]>=mask[3]):
+            raise UserError("Enter left, top, right, bottom as percentages.")
+        if not isinstance(task, str) or not 1 <= len(task.strip()) <= 11000:
+            raise UserError("Please enter a task between 1 and 11,000 characters.")
         if mode not in ("guide", "screen"):
             raise UserError("Choose Guide or Screen mode.")
         with self.lock:
@@ -86,6 +90,7 @@ class Engine:
                 raise UserError("The previous task is still finishing.")
             self.epoch += 1
             self.cancel = threading.Event()
+            self.mask = mask
             self.task, self.model, self.mode = task.strip(), model, mode
             self.frame, self.history = None, []
             self.state.update(phase="checking", message="Checking your local model…", events=[], action=None,
@@ -120,7 +125,15 @@ class Engine:
             return
         with self.lock:
             self.frame = frame
-        preview = frame.preview()
+        if self.mask:
+            from PIL import ImageDraw
+            masked=copy.copy(frame)
+            masked.image=frame.image.copy()
+            w,h=masked.image.size
+            ImageDraw.Draw(masked.image).rectangle([int(n*d/100) for n,d in zip(self.mask,[w,h,w,h])],fill="black")
+            preview=masked.preview()
+        else:
+            preview = frame.preview()
         self.update(epoch, phase="thinking", message="Finding the next step on your screen…", preview=preview)
         prompt = (f"Operating system: {platform.system()}. User task: {self.task}\n"
                   f"Actions already performed: {json.dumps(self.history[-8:])}\n"

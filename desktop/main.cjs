@@ -30,6 +30,12 @@ app.whenReady().then(()=>{
   const python=process.env.STRIDE_PYTHON||path.join(root,'.venv',process.platform==='win32'?'Scripts/python.exe':'bin/python');
   const executable=app.isPackaged?path.join(process.resourcesPath,'stride-server',process.platform==='win32'?'stride-server.exe':'stride-server'):python;
   const args=app.isPackaged?['--no-browser']:['-m','stride','--no-browser'];
+  ipcMain.handle('studio',async(event,op)=>{
+    if(!trusted(event))throw Error('Invalid window')
+    if(op==='pin'){win.setAlwaysOnTop(!win.isAlwaysOnTop());return win.isAlwaysOnTop()?'Window pinned':'Window unpinned'}
+    return require('./tools.cjs')(win,executable,op)
+  })
+  globalShortcut.register('CommandOrControl+Shift+Space',()=>{if(win){app.show?.();win.show();win.focus()}})
   child=spawn(executable,args,{cwd:app.isPackaged?process.resourcesPath:root,env:{...process.env,STRIDE_SESSION_TOKEN:token},stdio:['ignore','pipe','pipe'],windowsHide:true});
   let buffer='';let ready=false;
   child.stdout.on('data',data=>{buffer+=data.toString();for(let index;(index=buffer.indexOf('\n'))>=0;){const line=buffer.slice(0,index);buffer=buffer.slice(index+1);try{const parsed=JSON.parse(line);if(!ready&&/^http:\/\/127\.0\.0\.1:\d+$/.test(parsed.url)){ready=true;createWindow(parsed.url);}}catch{}}});

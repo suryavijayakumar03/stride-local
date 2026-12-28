@@ -1,4 +1,6 @@
-# Stride Local
+# Stride Local 0.2
+
+**[Start with the new local tools guide](docs/STUDIO.md)** for offline dictation, documents, email drafts, spreadsheet cleanup, folder sorting, masks and scheduled writing workflows. The video below shows v0.1.
 
 **Your desktop, a little easier.** A local AI assistant for writing, planning, and taking one reviewed step at a time in your apps.
 
@@ -78,8 +80,8 @@ Text-only models work in Write & plan. Screen mode requires a model that reports
 
 ## What is not included yet
 
-- Voice control, wake words, or always-on listening.
-- Fully unattended execution or scheduled tasks.
+- Continuous voice control or wake words.
+- Unattended desktop clicks and background scheduling when closed.
 - Multiple monitors, remote desktops, mobile devices, or Linux desktop support.
 - Guaranteed task completion, universal app compatibility, or automatic undo.
 - Signed/notarized commercial installers, auto-updates, checkout, or licence-key billing.

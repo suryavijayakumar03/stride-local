@@ -60,3 +60,14 @@ test('practice pad creates a controlled vision fixture',async({page})=>{
   await expect(page.locator('#practiceStatus')).toContainText('Practice complete');
 });
 
+test('two local writing steps pass the result forward',async({page})=>{
+ let tasks=[]
+ await page.route('**/api/start',route=>{tasks.push(route.request().postDataJSON());return route.fulfill({json:{ok:true}})})
+ await page.route('**/api/status',route=>route.fulfill({json:{...idle,phase:'done',answer:'First draft'}}))
+ await page.click('#expandTools')
+ for(const t of ['Draft','Improve']){await page.fill('#task',t);await page.click('#record')}
+ await page.click('#runFlow')
+ await expect(page.locator('#toolStatus')).toContainText('Workflow complete')
+ expect(tasks[1].task).toContain('First draft')
+ expect(tasks.every(t=>t.mode==='guide')).toBe(true)
+})
