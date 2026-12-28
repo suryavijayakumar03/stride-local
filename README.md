@@ -6,6 +6,8 @@
 
 **Early-access prototype · macOS + Windows targets · Ollama · No Stride account**
 
+[Watch the 36-second demo](docs/demo.mp4) · [Setup guide](docs/SETUP.md) · [Report a bug](https://github.com/suryavijayakumar03/stride-local/issues)
+
 > This is a working starter product, not a finished Skydive replacement. Writing and planning use a real local model. Screen mode proposes and executes one approved action at a time. See [what was tested](docs/TESTING.md) before distributing it to customers.
 
 ## Start here
@@ -20,6 +22,11 @@
    This downloads about 3.3 GB. A smaller option is `qwen3-vl:2b`. Model files are not included in this repository.
 3. Install [Python 3.12](https://www.python.org/downloads/) and a current [Node.js LTS](https://nodejs.org/). On Windows, enable **Add Python to PATH** during installation.
 4. Download or clone this repository into a folder you can write to.
+
+   ```sh
+   git clone https://github.com/suryavijayakumar03/stride-local.git
+   cd stride-local
+   ```
 5. Run the setup file for your computer:
    - **Mac:** double-click `Setup Mac.command`.
    - **Windows:** double-click `Setup Windows.cmd`.

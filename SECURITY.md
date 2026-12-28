@@ -30,5 +30,5 @@ Complete independent security review, platform testing, app allowlists, consent/
 
 ## Reporting an issue
 
-This repository is local and has no public security contact yet. The owner must add a private reporting address before publication. Do not include screenshots, secrets, or customer information in public bug reports.
+For security vulnerabilities, use the repository’s private **Security → Report a vulnerability** feature. For ordinary bugs, open a GitHub issue. Do not include private screenshots, secrets, or customer information in public reports.
 

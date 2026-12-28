@@ -30,7 +30,7 @@ The first small-vision-model attempt produced unusable action coordinates; anoth
 - Clean-machine installer behavior, commercial signing/notarization, automatic updates, or uninstall cleanup.
 - Broad real-world task reliability, multilingual input quality, long sessions, prompt-injection resilience, or independent security review.
 - Voice, unattended operation, and scheduling: not implemented.
-- GitHub Actions: included but not executed because this handoff remains local.
+- GitHub Actions results are reported separately in the repository’s Actions tab; they are not evidence of native Windows desktop behavior.
 
 ## Reproduce the automated checks
 
