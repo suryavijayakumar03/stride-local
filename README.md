@@ -1,6 +1,6 @@
 # Stride Local 0.2
 
-**[Start with the new local tools guide](docs/STUDIO.md)** for offline dictation, documents, email drafts, spreadsheet cleanup, folder sorting, masks and scheduled writing workflows. The video below shows v0.1.
+**[Start with the new local tools guide](docs/STUDIO.md)** for offline dictation, documents, email drafts, spreadsheet cleanup, masks and scheduled writing workflows. **Folder sorting and undo are temporarily disabled** in the current source due to a data-safety issue; old packaged builds and already-running instances are not protected by the source guard. See [docs/STUDIO.md](docs/STUDIO.md) for details. The video below shows v0.1.
 
 **Your desktop, a little easier.** A local AI assistant for writing, planning, and taking one reviewed step at a time in your apps.
 
