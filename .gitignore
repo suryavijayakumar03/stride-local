@@ -1,0 +1,15 @@
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+build/
+dist/
+release/
+.DS_Store
+.env
+*.log
+.coverage
+test-results/
+playwright-report/
+
+*.spec

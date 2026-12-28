@@ -1,0 +1,207 @@
+[
+  {
+    "name": "altgraph",
+    "version": "0.17.5",
+    "license": "MIT",
+    "noticeFiles": [
+      "docs/dependency-licenses/altgraph/LICENSE"
+    ]
+  },
+  {
+    "name": "macholib",
+    "version": "1.16.4",
+    "license": "MIT",
+    "noticeFiles": [
+      "docs/dependency-licenses/macholib/LICENSE"
+    ]
+  },
+  {
+    "name": "MouseInfo",
+    "version": "0.1.3",
+    "license": "GPLv3+",
+    "noticeFiles": []
+  },
+  {
+    "name": "mss",
+    "version": "10.2.0",
+    "license": "MIT License\nCopyright (c) 2013-2026, Micka\u00ebl 'Tiger-222' Schoentgen\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights",
+    "noticeFiles": [
+      "docs/dependency-licenses/mss/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "packaging",
+    "version": "26.4",
+    "license": "Apache-2.0 OR BSD-2-Clause",
+    "noticeFiles": [
+      "docs/dependency-licenses/packaging/LICENSE",
+      "docs/dependency-licenses/packaging/LICENSE.APACHE",
+      "docs/dependency-licenses/packaging/LICENSE.BSD"
+    ]
+  },
+  {
+    "name": "pillow",
+    "version": "12.3.0",
+    "license": "MIT-CMU",
+    "noticeFiles": [
+      "docs/dependency-licenses/pillow/LICENSE"
+    ]
+  },
+  {
+    "name": "pip",
+    "version": "26.3.1",
+    "license": "MIT",
+    "noticeFiles": [
+      "docs/dependency-licenses/pip/AUTHORS.txt",
+      "docs/dependency-licenses/pip/LICENSE.txt",
+      "docs/dependency-licenses/pip/LICENSE.txt",
+      "docs/dependency-licenses/pip/LICENSE",
+      "docs/dependency-licenses/pip/LICENSE.txt",
+      "docs/dependency-licenses/pip/LICENSE",
+      "docs/dependency-licenses/pip/LICENSE.md",
+      "docs/dependency-licenses/pip/COPYING",
+      "docs/dependency-licenses/pip/LICENSE",
+      "docs/dependency-licenses/pip/LICENSE.APACHE",
+      "docs/dependency-licenses/pip/LICENSE.BSD",
+      "docs/dependency-licenses/pip/LICENSE",
+      "docs/dependency-licenses/pip/LICENSE",
+      "docs/dependency-licenses/pip/LICENSE",
+      "docs/dependency-licenses/pip/LICENSE",
+      "docs/dependency-licenses/pip/LICENSE",
+      "docs/dependency-licenses/pip/LICENSE",
+      "docs/dependency-licenses/pip/LICENSE",
+      "docs/dependency-licenses/pip/LICENSE",
+      "docs/dependency-licenses/pip/LICENSE",
+      "docs/dependency-licenses/pip/LICENSE",
+      "docs/dependency-licenses/pip/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "PyAutoGUI",
+    "version": "0.9.54",
+    "license": "BSD",
+    "noticeFiles": [
+      "docs/dependency-licenses/PyAutoGUI/AUTHORS.txt",
+      "docs/dependency-licenses/PyAutoGUI/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "PyGetWindow",
+    "version": "0.0.9",
+    "license": "BSD",
+    "noticeFiles": []
+  },
+  {
+    "name": "pyinstaller",
+    "version": "6.22.3",
+    "license": "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs (including commercial ones)",
+    "noticeFiles": [
+      "docs/dependency-licenses/pyinstaller/COPYING.txt"
+    ]
+  },
+  {
+    "name": "pyinstaller-hooks-contrib",
+    "version": "2026.11",
+    "license": "See bundled notice / upstream",
+    "noticeFiles": [
+      "docs/dependency-licenses/pyinstaller-hooks-contrib/LICENSE"
+    ]
+  },
+  {
+    "name": "PyMsgBox",
+    "version": "2.0.1",
+    "license": "Copyright (c) 2014, Al Sweigart\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice, this\n  list of conditions and",
+    "noticeFiles": [
+      "docs/dependency-licenses/PyMsgBox/AUTHORS.txt",
+      "docs/dependency-licenses/PyMsgBox/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "pyobjc-core",
+    "version": "13.1",
+    "license": "MIT",
+    "noticeFiles": []
+  },
+  {
+    "name": "pyobjc-framework-Cocoa",
+    "version": "13.1",
+    "license": "MIT",
+    "noticeFiles": [
+      "docs/dependency-licenses/pyobjc-framework-Cocoa/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "pyobjc-framework-Quartz",
+    "version": "13.1",
+    "license": "MIT",
+    "noticeFiles": [
+      "docs/dependency-licenses/pyobjc-framework-Quartz/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "pyperclip",
+    "version": "1.11.0",
+    "license": "BSD",
+    "noticeFiles": [
+      "docs/dependency-licenses/pyperclip/AUTHORS.txt",
+      "docs/dependency-licenses/pyperclip/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "PyRect",
+    "version": "0.2.0",
+    "license": "BSD",
+    "noticeFiles": [
+      "docs/dependency-licenses/PyRect/AUTHORS.txt",
+      "docs/dependency-licenses/PyRect/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "PyScreeze",
+    "version": "1.0.1",
+    "license": "MIT",
+    "noticeFiles": [
+      "docs/dependency-licenses/PyScreeze/AUTHORS.txt",
+      "docs/dependency-licenses/PyScreeze/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "pytweening",
+    "version": "1.2.0",
+    "license": "MIT",
+    "noticeFiles": [
+      "docs/dependency-licenses/pytweening/AUTHORS.txt",
+      "docs/dependency-licenses/pytweening/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "rubicon-objc",
+    "version": "0.6.0",
+    "license": "BSD-3-Clause",
+    "noticeFiles": [
+      "docs/dependency-licenses/rubicon-objc/LICENSE"
+    ]
+  },
+  {
+    "name": "setuptools",
+    "version": "84.2.1",
+    "license": "MIT",
+    "noticeFiles": [
+      "docs/dependency-licenses/setuptools/LICENSE",
+      "docs/dependency-licenses/setuptools/LICENSE",
+      "docs/dependency-licenses/setuptools/LICENSE",
+      "docs/dependency-licenses/setuptools/LICENSE",
+      "docs/dependency-licenses/setuptools/LICENSE",
+      "docs/dependency-licenses/setuptools/LICENSE",
+      "docs/dependency-licenses/setuptools/LICENSE",
+      "docs/dependency-licenses/setuptools/LICENSE",
+      "docs/dependency-licenses/setuptools/LICENSE",
+      "docs/dependency-licenses/setuptools/LICENSE.APACHE",
+      "docs/dependency-licenses/setuptools/LICENSE.BSD",
+      "docs/dependency-licenses/setuptools/LICENSE",
+      "docs/dependency-licenses/setuptools/LICENSE",
+      "docs/dependency-licenses/setuptools/LICENSE.txt",
+      "docs/dependency-licenses/setuptools/LICENSE"
+    ]
+  }
+]

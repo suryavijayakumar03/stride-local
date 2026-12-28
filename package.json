@@ -1,0 +1,72 @@
+{
+  "name": "stride-local",
+  "version": "0.1.0",
+  "description": "A local, review-first desktop assistant powered by Ollama",
+  "private": true,
+  "license": "MIT",
+  "author": "Stride Local contributors",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test:ui": "playwright test",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "app.stridelocal.desktop",
+    "productName": "Stride Local",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/stride-server",
+        "to": "stride-server"
+      },
+      {
+        "from": "docs/dependency-licenses",
+        "to": "dependency-licenses"
+      },
+      {
+        "from": "LICENSE",
+        "to": "STRIDE-LICENSE.txt"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      }
+    ],
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "NSScreenCaptureUsageDescription": "Stride captures your screen only for screen tasks you start."
+      }
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "overrides": {
+    "tar": "^8.2.3",
+    "minimatch@>=7": "^11.0.28",
+    "semver@>=7": "^7.8.6"
+  }
+}

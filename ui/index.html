@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="stride-token" content="__STRIDE_TOKEN__">
+  <title>Stride Local — your desktop, a little easier</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="#workspace" class="brand" aria-label="Stride home"><img src="/logo.svg" alt="" width="35" height="35"><span>stride<span class="brand-dot">.</span><small>LOCAL DESKTOP ASSISTANT</small></span></a>
+    <div class="workspace-label">YOUR SPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav-item active" data-view="workspace"><span aria-hidden="true">◈</span> Workspace</button>
+      <button class="nav-item" data-view="recipes"><span aria-hidden="true">▦</span> Task recipes <span class="nav-count" id="recipeCount">3</span></button>
+      <button class="nav-item" data-view="setup"><span aria-hidden="true">⚙</span> Setup & help</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="local-card"><span class="tiny-orbit" aria-hidden="true">◉</span><strong>Your computer.<br>Your AI.</strong><p>Inference stays on this device. No Stride cloud account.</p></div>
+      <div class="version"><span class="status-dot"></span> EARLY ACCESS <span>v0.1</span></div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div><span class="breadcrumb">Your space</span><span class="slash">/</span><span id="pageName">Workspace</span></div><div class="topbar-right"><span class="local-badge"><span class="status-dot"></span> Local by design</span><button class="avatar" data-view="setup" aria-label="Open setup">S</button></div></header>
+    <div class="content">
+      <section id="view-workspace" class="view">
+        <div class="eyebrow"><span class="line"></span> MAKE ROOM FOR WHAT MATTERS</div>
+        <div class="hero"><div><h1>A little help.<br>A lot more <em>done.</em></h1><p>Turn an everyday task into a clear next step.<br>Your local AI is here to lend a hand.</p></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orb-core">↗</div><span class="orbit-star star-one">✦</span><span class="orbit-star star-two">✦</span><span class="art-caption">small steps. real progress.</span></div></div>
+        <div class="workspace-grid">
+          <div class="work-column">
+            <section class="composer card" aria-labelledby="taskHeading">
+              <div class="card-header"><h2 id="taskHeading">What can I help you with?</h2><span class="pill">YOU’RE IN CONTROL</span></div>
+              <div class="mode-row" role="group" aria-label="Task mode"><button class="mode active" id="guideMode" aria-pressed="true">✧ &nbsp; Write & plan</button><button class="mode" id="screenMode" aria-pressed="false">▣ &nbsp; Help on my screen</button></div>
+              <label class="sr-only" for="task">Describe your task</label><textarea id="task" maxlength="4000" rows="4" placeholder="Draft a friendly follow-up email, break down a project, or help me find my way around an app…"></textarea>
+              <p class="mode-hint" id="modeHint">Write & plan uses your prompt only. Your screen is not captured.</p>
+              <div class="composer-footer"><button class="text-button" id="saveRecipe">＋ Save as recipe</button><span id="taskCount" class="muted">0 / 4000</span><button class="primary" id="startTask">Let’s do this <span aria-hidden="true">↗</span></button></div>
+            </section>
+            <section class="result-card card" id="resultCard" hidden aria-labelledby="resultHeading">
+              <div class="card-header"><h2 id="resultHeading">Your task</h2><button class="stop-button" id="stopTask">■ Stop</button></div>
+              <div class="task-progress"><span class="phase-dot" id="phaseDot"></span><p id="taskMessage" role="status" aria-live="polite"></p></div>
+              <div id="answer" class="answer" hidden></div>
+              <div id="reviewBox" class="review-box" hidden><span class="eyebrow">REVIEW BEFORE RUNNING</span><h3 id="actionTitle"></h3><pre id="actionDetail"></pre><p>Check the target and content. Approval performs exactly one action.</p><button class="primary" id="approveAction">Approve this step ↗</button></div>
+              <div class="result-actions"><button class="secondary" id="nextStep" hidden>Take a fresh look ↗</button><button class="text-button" id="copyAnswer" hidden>Copy answer</button><span class="muted" id="metrics"></span></div>
+              <details id="previewDetails" hidden><summary>View the screen used for this step</summary><img id="screenPreview" alt="Screen captured for the current task"></details>
+            </section>
+            <div class="section-title"><h2>A good place to start</h2><button class="text-button" data-view="recipes">All recipes ↗</button></div>
+            <div class="recipe-grid" id="quickRecipes"></div>
+            <div class="workspace-note"><span aria-hidden="true">↳</span><p>One step at a time.<br><span>Screen tasks wait for your approval before acting.</span></p></div>
+          </div>
+          <aside class="inspector">
+            <section class="connection card"><div class="card-header"><h2>Your local engine</h2><span id="connectionDot" class="status-dot pending"></span></div><div class="engine-logo">O<span>llama</span><span class="engine-local">ON DEVICE</span></div><p id="connectionText" role="status">Checking your connection…</p><label for="model">Choose a model</label><select id="model"><option value="">Checking Ollama…</option></select><div class="connection-footer"><button class="text-button" id="refreshModels">↻ Refresh</button><button class="text-button" data-view="setup">Setup guide ↗</button></div></section>
+            <section class="activity card"><div class="card-header"><h2>At a glance</h2><span class="muted" id="stepCount">0 / 12 steps</span></div><div class="empty-activity" id="emptyActivity"><div class="activity-mark" aria-hidden="true">⌁</div><strong>A clear trail, as you go.</strong><p>Your task’s proposed and completed steps will appear here.</p></div><ol id="activityList"></ol><button class="text-button" id="exportLog" hidden>Export this task’s log ↓</button></section>
+            <div class="tip"><span>✦</span><p><strong>A little tip</strong>Start small. “Help me find the dark-mode setting” works better than “fix my computer.”</p></div>
+          </aside>
+        </div>
+      </section>
+      <section id="view-recipes" class="view" hidden><div class="eyebrow">LESS REPEATING. MORE DOING.</div><h1>Your everyday<br><em>shortcuts.</em></h1><p class="intro">Save a useful prompt. Make it your starting point next time.<br>Recipes save instructions, never blind clicks.</p><div class="section-title"><h2>Your recipe collection</h2><button class="secondary" id="importRecipes">Import recipes</button><button class="secondary" id="exportRecipes">Export recipes</button></div><input type="file" id="recipeFile" accept="application/json" hidden><div class="recipe-grid full" id="allRecipes"></div><p class="muted">Saved recipes stay in this app’s local storage. Do not save passwords or sensitive information.</p></section>
+      <section id="view-setup" class="view" hidden><div class="eyebrow">A FEW SMALL STEPS</div><h1>Make yourself<br><em>at home.</em></h1><p class="intro">No AI subscription or API key needed for local models.<br>Downloads need internet. Running local tasks uses your computer.</p>
+        <div class="setup-grid"><article class="card setup-step"><span class="step-number">01</span><h2>Install Ollama</h2><p>Download Ollama for your computer, install it, and open it. Keep it running while you use Stride.</p><a href="https://ollama.com/download" target="_blank" rel="noreferrer" class="secondary">Get Ollama ↗</a></article><article class="card setup-step"><span class="step-number">02</span><h2>Add a vision model</h2><p>Open Terminal on Mac or PowerShell on Windows. Paste this command and wait for the download.</p><div class="command"><code>ollama pull qwen3-vl:4b</code><button class="text-button" data-copy="ollama pull qwen3-vl:4b">Copy</button></div><p class="muted">Around 3.3 GB to download. Memory needs are higher. Try the 2b version on a smaller laptop.</p></article><article class="card setup-step"><span class="step-number">03</span><h2>Connect and try it</h2><p>Return to Workspace, select Refresh, and choose the model. Start with a writing task. Then try a simple screen task.</p><button class="secondary" data-view="workspace">Go to workspace ↗</button></article></div>
+        <div class="help-grid"><article class="card"><h2>Using your screen</h2><p><strong>Desktop app:</strong> Open your target app behind Stride. Stride hides while it captures or acts, then returns for your review.</p><p><strong>Browser version:</strong> Switch to your target app during the four-second countdown. Return here to review. Switch back again when approving.</p><p>Use your primary display. Do not move windows between capture and approval. Every action needs a new approval.</p></article><article class="card"><h2>Permissions & stopping</h2><p><strong>Mac:</strong> In System Settings → Privacy & Security, allow Screen Recording and Accessibility for the app or terminal launching Stride. Restart it after changing permissions.</p><p><strong>Windows:</strong> Use a normal desktop session. Administrator apps, UAC dialogs, and the lock screen are outside this beta’s scope.</p><p><strong>Stop:</strong> Use Stop, move the mouse to a screen corner, or press Ctrl/Cmd + Shift + . in the desktop app. Stop cannot undo an action already sent.</p></article><article class="card"><h2>What stays local?</h2><p>Stride sends prompts and captured screens to Ollama at 127.0.0.1 on your machine. It has no analytics, accounts, or remote inference endpoint.</p><p>Task screens and answers live in memory. Saving recipes or exporting logs creates a local copy. Ollama, the OS, and apps you control have their own storage and network behavior.</p><button class="text-button danger" id="clearSaved">Clear saved recipes & settings</button></article><article class="card"><h2>Know this beta’s limits</h2><p>Local speed and accuracy depend on your model and hardware. This is not an unattended agent. Review every proposed action.</p><p>No voice input, multi-monitor support, arbitrary shell commands, guaranteed undo, or background scheduling yet. The model can misread a screen.</p><p>For payments, passwords, deletion, and sending messages, complete the final step yourself.</p></article></div>
+      </section>
+    </div>
+    <footer><span>Made for a calmer kind of productivity.</span><span>STRIDE LOCAL · EARLY ACCESS</span></footer>
+  </main>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="screenConsent"><form method="dialog"><span class="eyebrow">YOUR SCREEN, YOUR CHOICE</span><h2>Let Stride take a look?</h2><p>This task captures your primary screen and sends it to your local Ollama model. Close private windows first.</p><p>Each proposed action waits for your approval. Screen content can mislead a model; check what it is about to do.</p><div class="dialog-actions"><button value="cancel" class="secondary">Not now</button><button value="allow" class="primary">Continue locally ↗</button></div></form></dialog>
+<dialog id="recipeDialog"><form method="dialog" id="recipeForm"><span class="eyebrow">A SHORTCUT FOR NEXT TIME</span><h2>Name this recipe</h2><label for="recipeName">Recipe name</label><input id="recipeName" maxlength="60" required placeholder="My weekly planning helper"><div class="dialog-actions"><button value="cancel" formnovalidate class="secondary">Cancel</button><button value="save" class="primary">Save recipe</button></div></form></dialog>
+</body></html>
+
